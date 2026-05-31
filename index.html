@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Keiran Konerira — Mechanical Engineering Student at University of Waterloo. Specialized in mechanical design, manufacturing, and CAD.">
+<meta name="keywords" content="mechanical engineering, portfolio, SolidWorks, AutoCAD, ANSYS, CAD, Waterloo">
+<title>Keiran Konerira — Mechanical Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#060810;--bg1:#0b0f1a;--bg2:#0f1520;--bg3:#141c2e;
+  --glass:rgba(15,21,32,0.75);--glass2:rgba(20,28,46,0.6);
+  --border:rgba(56,120,230,0.18);--border2:rgba(56,120,230,0.08);
+  --blue:#3878e6;--blue-lt:#5a9bff;--blue-dim:rgba(56,120,230,0.15);
+  --cyan:#00d4ff;--cyan-dim:rgba(0,212,255,0.1);
+  --text:#e8eef8;--text2:#8fa3c0;--text3:#4a5f7a;--white:#ffffff;
+  --font-hd:'Oxanium',sans-serif;--font-bd:'Barlow',sans-serif;--font-cd:'Barlow Condensed',sans-serif;
+  --r:8px;--r-lg:16px;--shadow:0 8px 40px rgba(0,0,0,0.6);--glow:0 0 40px rgba(56,120,230,0.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-bd);overflow-x:hidden;line-height:1.6;cursor:none}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+button{cursor:none;font-family:inherit;border:none;background:none}
+ul{list-style:none}
+input,textarea{font-family:inherit}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 5vw;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);transition:border-color .3s}
+#nav.scrolled{border-color:var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-hd);font-size:1.15rem;font-weight:700;color:var(--white);letter-spacing:.05em}
+.nav-logo-mark{width:32px;height:32px;border:1px solid var(--blue);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:var(--blue);background:var(--blue-dim)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-family:var(--font-cd);font-size:.85rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);padding:.4rem 0;position:relative;transition:color .25s}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-cta{padding:.55rem 1.4rem;background:var(--blue);color:#fff;border-radius:var(--r);font-family:var(--font-cd);font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:all .25s;box-shadow:0 0 20px rgba(56,120,230,0.35)}
+.nav-cta:hover{background:var(--blue-lt);transform:translateY(-1px);box-shadow:0 0 30px rgba(56,120,230,0.5)}
+.nav-burger{display:none;flex-direction:column;gap:5px;padding:4px;cursor:none}
+.nav-burger span{display:block;width:22px;height:1.5px;background:var(--text2);transition:all .3s}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;padding-top:68px;animation:pageIn .45s ease forwards}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+#page-home{padding-top:0;position:relative;overflow:hidden}
+.hero-canvas{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-wrap{position:relative;z-index:1;min-height:100vh;padding:0 5vw;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;padding-top:68px}
+.hero-left{padding:3rem 0}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;background:var(--blue-dim);border:1px solid var(--border);padding:.4rem 1rem;border-radius:50px;font-family:var(--font-cd);font-size:.75rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:1.75rem}
+.hero-eyebrow-dot{width:6px;height:6px;background:var(--blue-lt);border-radius:50%;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-name{font-family:var(--font-hd);font-size:clamp(3rem,5.5vw,5.2rem);font-weight:800;line-height:1.0;letter-spacing:-.01em;color:var(--white);margin-bottom:.5rem}
+.hero-name span{background:linear-gradient(135deg,var(--blue-lt),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title{font-family:var(--font-cd);font-size:1.1rem;font-weight:400;letter-spacing:.08em;color:var(--text2);margin-bottom:1.75rem;text-transform:uppercase}
+.hero-statement{font-size:1.05rem;color:var(--text2);line-height:1.75;max-width:520px;margin-bottom:2.5rem;border-left:2px solid var(--blue);padding-left:1.25rem}
+.hero-statement strong{color:var(--text)}
+.hero-contacts{display:flex;flex-direction:column;gap:.65rem;margin-bottom:2.5rem}
+.hero-contact-item{display:flex;align-items:center;gap:.75rem;font-family:var(--font-cd);font-size:.85rem;color:var(--text2);letter-spacing:.06em;transition:color .2s}
+.hero-contact-item:hover{color:var(--blue-lt)}
+.hero-contact-icon{width:30px;height:30px;background:var(--blue-dim);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.75rem;border-radius:var(--r);font-family:var(--font-cd);font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:all .25s;cursor:none}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 0 24px rgba(56,120,230,0.4)}
+.btn-primary:hover{background:var(--blue-lt);transform:translateY(-2px);box-shadow:0 0 36px rgba(56,120,230,0.55)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue-lt);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* HERO PHOTO */
+.hero-right{display:flex;justify-content:center;align-items:center;position:relative}
+.hero-photo-wrap{position:relative;width:380px;height:480px}
+.hero-photo-bg{position:absolute;inset:-2px;background:linear-gradient(135deg,var(--blue),var(--cyan),var(--blue));border-radius:var(--r-lg);animation:rotateBorder 8s linear infinite;background-size:200% 200%}
+@keyframes rotateBorder{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-photo-inner{position:absolute;inset:2px;background:var(--bg2);border-radius:calc(var(--r-lg) - 2px);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-photo-inner img{width:100%;height:100%;object-fit:cover}
+.hero-photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:var(--text3)}
+.hero-photo-placeholder .icon{font-size:3.5rem;opacity:.4}
+.hero-photo-placeholder p{font-family:var(--font-cd);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+.hero-badge{position:absolute;bottom:-16px;right:-16px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1.2rem;text-align:center;box-shadow:var(--shadow)}
+.hero-badge-num{font-family:var(--font-hd);font-size:1.8rem;font-weight:700;color:var(--blue-lt);line-height:1}
+.hero-badge-lbl{font-family:var(--font-cd);font-size:.7rem;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem}
+.hero-badge2{top:-16px;left:-16px;bottom:auto;right:auto}
+
+/* SECTION SHARED */
+.section{padding:6rem 5vw}
+.section-alt{background:var(--bg1)}
+.s-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-cd);font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:1rem}
+.s-eyebrow::before{content:'';width:24px;height:1px;background:var(--blue)}
+.s-title{font-family:var(--font-hd);font-size:clamp(2rem,3.5vw,3rem);font-weight:700;line-height:1.1;color:var(--white);margin-bottom:.75rem}
+.s-sub{font-size:1rem;color:var(--text2);max-width:560px;line-height:1.7}
+.divider{width:48px;height:2px;background:linear-gradient(to right,var(--blue),transparent);margin:1.25rem 0}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.skill-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r-lg);padding:1.5rem;transition:all .3s;position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top left,var(--blue-dim),transparent 60%);opacity:0;transition:opacity .3s}
+.skill-card:hover{border-color:var(--border);transform:translateY(-4px);box-shadow:var(--glow)}
+.skill-card:hover::before{opacity:1}
+.skill-card-icon{font-size:1.75rem;margin-bottom:.75rem}
+.skill-card-title{font-family:var(--font-cd);font-size:.8rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:.85rem}
+.skill-items{display:flex;flex-direction:column;gap:.4rem}
+.skill-item{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:var(--text2)}
+.skill-item::before{content:'›';color:var(--blue);font-size:1rem;line-height:1}
+
+/* PROJECTS */
+.projects-hero{padding:5rem 5vw 3rem;background:linear-gradient(180deg,var(--bg) 0%,var(--bg1) 100%);border-bottom:1px solid var(--border2)}
+.projects-filter{display:flex;gap:.6rem;flex-wrap:wrap;padding:1.5rem 5vw;border-bottom:1px solid var(--border2)}
+.filter-btn{padding:.45rem 1.1rem;background:var(--bg2);border:1px solid var(--border2);border-radius:50px;font-family:var(--font-cd);font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);transition:all .25s;cursor:none}
+.filter-btn:hover,.filter-btn.active{background:var(--blue-dim);border-color:var(--border);color:var(--blue-lt)}
+.projects-list{padding:3rem 5vw}
+.project-card{background:var(--bg1);border:1px solid var(--border2);border-radius:var(--r-lg);overflow:hidden;margin-bottom:3rem;transition:border-color .3s,box-shadow .3s}
+.project-card:hover{border-color:var(--border);box-shadow:var(--glow)}
+.project-card-header{display:grid;grid-template-columns:1fr 1fr}
+.project-media-wrap{position:relative;height:420px;overflow:hidden;background:#07090f;cursor:none}
+/* Use absolute positioning for slides so no bleed-through */
+.project-swiper{position:relative;width:100%;height:100%;}
+.project-slide{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:#07090f;
+  opacity:0;transition:opacity .4s ease;
+  pointer-events:none;
+}
+.project-slide.active{opacity:1;pointer-events:auto;}
+.project-slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;margin:auto;}
+.project-slide video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;background:#07090f;margin:auto;}
+/* Play button overlay on video slides */
+.video-play-btn{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(56,120,230,0.85);backdrop-filter:blur(8px);
+  border:2px solid rgba(255,255,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;z-index:4;transition:opacity .3s;
+}
+.video-play-btn svg{width:26px;height:26px;fill:#fff;margin-left:3px;}
+.project-slide.playing .video-play-btn{opacity:0;}
+.project-slide:hover .video-play-btn{opacity:0;}
+.slide-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%)}
+.slide-placeholder .ph-icon{font-size:2.5rem;opacity:.25}
+.slide-placeholder .ph-label{font-family:var(--font-cd);font-size:.72rem;color:var(--text3);letter-spacing:.15em;text-transform:uppercase;opacity:.5}
+.media-ctrl{position:absolute;top:50%;transform:translateY(-50%);background:rgba(6,8,16,.7);backdrop-filter:blur(8px);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;z-index:5;cursor:none;opacity:0;transition:opacity .2s}
+.project-media-wrap:hover .media-ctrl{opacity:1}
+.media-ctrl-l{left:1rem}.media-ctrl-r{right:1rem}
+.media-ctrl:hover{background:var(--blue);border-color:var(--blue)}
+.media-expand{position:absolute;top:1rem;right:1rem;background:rgba(6,8,16,.7);backdrop-filter:blur(8px);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:.85rem;z-index:5;cursor:none;opacity:0;transition:opacity .2s}
+.project-media-wrap:hover .media-expand{opacity:1}
+.media-dots{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;z-index:5}
+.media-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.25);cursor:none;transition:all .2s}
+.media-dot.on{background:var(--blue-lt);width:16px;border-radius:3px}
+.project-cat-badge{position:absolute;top:1rem;left:1rem;background:var(--blue);color:#fff;padding:.3rem .8rem;border-radius:50px;font-family:var(--font-cd);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;z-index:5}
+.project-info{padding:2.5rem;display:flex;flex-direction:column;justify-content:flex-start;border-left:1px solid var(--border2);overflow-y:auto;max-height:420px}
+.project-num{font-family:var(--font-cd);font-size:.72rem;color:var(--text3);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.75rem}
+.project-title-main{font-family:var(--font-hd);font-size:1.75rem;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:1rem}
+.project-overview{color:var(--text2);font-size:.92rem;line-height:1.7;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border2)}
+.project-section{margin-bottom:1.25rem}
+.project-section-label{display:flex;align-items:center;gap:.5rem;font-family:var(--font-cd);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:.4rem}
+.project-section-label::before{content:'';width:12px;height:1px;background:var(--cyan)}
+.project-section p{color:var(--text2);font-size:.88rem;line-height:1.7}
+.project-skills{display:flex;flex-wrap:wrap;gap:.4rem;padding-top:1.25rem;border-top:1px solid var(--border2);margin-top:auto}
+.skill-tag{padding:.28rem .75rem;background:var(--blue-dim);border:1px solid var(--border);border-radius:50px;font-family:var(--font-cd);font-size:.68rem;color:var(--blue-lt);letter-spacing:.08em;transition:all .2s}
+.skill-tag:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* RESUME */
+.resume-wrap{padding:4rem 5vw}
+.resume-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.resume-viewer{width:100%;height:70vh;min-height:500px;background:var(--bg1);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--text3);position:relative}
+.resume-viewer embed,.resume-viewer iframe{width:100%;height:100%;border:none}
+.resume-placeholder{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;padding:2rem}
+.resume-placeholder .icon{font-size:3rem;opacity:.3}
+.resume-placeholder p{font-family:var(--font-cd);font-size:.85rem;color:var(--text3);letter-spacing:.1em;max-width:300px;line-height:1.6}
+.resume-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2.5rem}
+.resume-card{background:var(--bg1);border:1px solid var(--border2);border-radius:var(--r-lg);padding:1.75rem;transition:border-color .3s,transform .3s}
+.resume-card:hover{border-color:var(--border);transform:translateY(-3px)}
+.resume-card-title{font-family:var(--font-cd);font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.resume-card-title::before{content:'';width:16px;height:1px;background:var(--blue)}
+.resume-card ul{display:flex;flex-direction:column;gap:.5rem}
+.resume-card li{font-size:.88rem;color:var(--text2);display:flex;align-items:flex-start;gap:.6rem;line-height:1.5}
+.resume-card li::before{content:'›';color:var(--blue);flex-shrink:0;line-height:1.5}
+
+/* LIGHTBOX */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:2000;align-items:center;justify-content:center}
+#lightbox.open{display:flex}
+.lb-close{position:absolute;top:1.5rem;right:1.5rem;background:var(--bg2);border:1px solid var(--border);color:var(--text);width:44px;height:44px;border-radius:50%;font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:none;transition:all .2s}
+.lb-close:hover{background:var(--blue);border-color:var(--blue)}
+.lb-media{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:var(--r)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:var(--bg2);border:1px solid var(--border);color:var(--text);width:50px;height:50px;border-radius:50%;font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:none;transition:all .2s}
+.lb-nav:hover{background:var(--blue);border-color:var(--blue)}
+.lb-prev{left:2rem}.lb-next{right:2rem}
+.lb-counter{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);font-family:var(--font-cd);font-size:.75rem;color:var(--text3);letter-spacing:.12em}
+
+/* FOOTER */
+#footer{padding:3rem 5vw;border-top:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:var(--font-hd);font-size:.95rem;font-weight:700;color:var(--text2)}
+.footer-copy{font-family:var(--font-cd);font-size:.75rem;color:var(--text3);letter-spacing:.08em}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-family:var(--font-cd);font-size:.75rem;color:var(--text3);letter-spacing:.08em;transition:color .2s}
+.footer-links a:hover{color:var(--blue-lt)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}
+
+/* MOBILE */
+@media(max-width:900px){
+  #nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:rgba(6,8,16,.97);backdrop-filter:blur(20px);padding:2rem;gap:1.5rem;border-bottom:1px solid var(--border);z-index:499}
+  .nav-links a{font-size:1rem}
+  .nav-burger{display:flex}
+  .nav-cta{display:none}
+  .hero-wrap{grid-template-columns:1fr;padding-top:80px}
+  .hero-right{display:none}
+  .hero-statement{border-left:none;padding-left:0}
+  .about-grid{grid-template-columns:1fr}
+  .about-photo{position:static;max-width:280px}
+  .project-card-header{grid-template-columns:1fr}
+  .project-info{max-height:none;border-left:none;border-top:1px solid var(--border2)}
+  .project-media-wrap{height:260px}
+  .section{padding:4rem 1.5rem}
+  .projects-list{padding:2rem 1.5rem}
+  .about-grid,.resume-wrap{padding:3rem 1.5rem}
+  .projects-hero,.about-hero{padding:3rem 1.5rem 2rem}
+  .hero-wrap{padding:80px 1.5rem 3rem}
+  #footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}
+  .projects-filter{padding:1rem 1.5rem}
+  .resume-wrap{padding:2rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur-dot" style="position:fixed;z-index:9999;pointer-events:none;top:0;left:0">
+  <div style="width:8px;height:8px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:difference"></div>
+</div>
+<div id="cur-ring" style="position:fixed;z-index:9998;pointer-events:none;top:0;left:0">
+  <div style="width:40px;height:40px;border:1px solid rgba(90,155,255,0.5);border-radius:50%;transform:translate(-50%,-50%)"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo" onclick="showPage('home');return false">
+    <div class="nav-logo-mark">KK</div>
+    Keiran Konerira
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" onclick="showPage('home');return false" data-page="home">Home</a></li>
+    <li><a href="#" onclick="showPage('projects');return false" data-page="projects">Projects</a></li>
+    <li><a href="#" onclick="showPage('resume');return false" data-page="resume">Resume</a></li>
+  </ul>
+  <a href="Keiran_Konerira_Resume.pdf" download class="btn btn-primary nav-cta" style="font-size:.75rem;padding:.5rem 1.2rem">Download CV</a>
+  <button class="nav-burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== HOME ===== -->
+<div class="page active" id="page-home">
+  <canvas class="hero-canvas" id="hero-canvas"></canvas>
+  <div class="hero-wrap">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Available for Co-op &amp; Internships
+      </div>
+      <h1 class="hero-name">Keiran<br><span>Konerira</span></h1>
+      <div class="hero-title">Mechanical Engineering Student · University of Waterloo</div>
+      <p class="hero-statement">
+        <strong>Mechanical Engineering Student</strong> passionate about mechanical design, manufacturing, and solving <strong>real-world engineering challenges</strong> through precision, CAD, and hands-on fabrication.
+      </p>
+      <div class="hero-contacts">
+        <a href="mailto:kkonerir@uwaterloo.ca" class="hero-contact-item">
+          <div class="hero-contact-icon">✉</div>
+          kkonerir@uwaterloo.ca
+        </a>
+        <a href="tel:6474716774" class="hero-contact-item">
+          <div class="hero-contact-icon">📞</div>
+          647 471 6774
+        </a>
+        <a href="https://linkedin.com/in/keirankonerira" target="_blank" class="hero-contact-item">
+          <div class="hero-contact-icon">in</div>
+          linkedin.com/in/keirankonerira
+        </a>
+        <a href="https://github.com/Keiran-Konerira" target="_blank" class="hero-contact-item">
+          <div class="hero-contact-icon">⌥</div>
+          github.com/Keiran-Konerira
+        </a>
+      </div>
+      <div class="hero-btns">
+        <a href="Keiran_Konerira_Resume.pdf" download class="btn btn-primary">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Download Resume
+        </a>
+        <button class="btn btn-outline" onclick="showPage('projects')">
+          View Projects
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-bg"></div>
+        <div class="hero-photo-inner">
+          <img src="keiran-hero.jpg" alt="Keiran Konerira">
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-num">2+</div>
+          <div class="hero-badge-lbl">Years Exp.</div>
+        </div>
+        <div class="hero-badge hero-badge2">
+          <div class="hero-badge-num">UW</div>
+          <div class="hero-badge-lbl">Engineering</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== PROJECTS ===== -->
+<div class="page" id="page-projects">
+  <div class="projects-hero">
+    <div class="s-eyebrow">Portfolio</div>
+    <h2 class="s-title">Engineering Projects</h2>
+    <div class="divider"></div>
+    <p class="s-sub">Design, fabrication, and problem-solving work. Each project follows a structured engineering process from challenge to solution.</p>
+  </div>
+  <div class="projects-filter">
+    <button class="filter-btn active" onclick="filterProjects('all',this)">All Projects</button>
+    <button class="filter-btn" onclick="filterProjects('design',this)">CAD & Design</button>
+    <button class="filter-btn" onclick="filterProjects('manufacturing',this)">Manufacturing</button>
+    <button class="filter-btn" onclick="filterProjects('programming',this)">Programming</button>
+  </div>
+  <div class="projects-list" id="projects-list">
+
+    <!-- PROJECT 1: Flappy Bird -->
+    <div class="project-card reveal" data-category="design manufacturing programming">
+      <div class="project-card-header">
+        <div class="project-media-wrap" id="media-wrap-1">
+          <div class="project-cat-badge">Engineering & Design</div>
+          <div class="project-swiper" id="swiper-1">
+            <div class="project-slide"><img src="nitrogen1.jpg" alt="Nitrogen Generation System"></div>
+            <div class="project-slide"><img src="nitrogen2.jpg" alt="Nitrogen Generation System"></div>
+          </div>
+          <button class="media-ctrl media-ctrl-l" onclick="slide(1,-1)">‹</button>
+          <button class="media-ctrl media-ctrl-r" onclick="slide(1,1)">›</button>
+          <button class="media-expand" onclick="openLB(1)">⛶</button>
+          <div class="media-dots" id="dots-1">
+            <div class="media-dot on" onclick="goSlide(1,0)"></div>
+            <div class="media-dot" onclick="goSlide(1,1)"></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-num">Project — 01</div>
+          <div class="project-title-main">Nitrogen Generation System</div>
+          <div class="project-overview">Designed and implemented a nitrogen generation system capable of producing 5,000 cubic feet of nitrogen to meet customer operational requirements while reducing reliance on externally supplied nitrogen.</div>
+          <div class="project-section">
+            <div class="project-section-label">The Task</div>
+            <p>Design and install a nitrogen generation system capable of producing 5,000 cubic feet of nitrogen to meet customer requirements. Originally, the customer relied on externally purchased nitrogen, and the implementation of this system provided significant long-term cost savings while improving operational efficiency.</p>
+          </div>
+          <div class="project-section">
+            <div class="project-section-label">What Was Done</div>
+            <p>Designed a floor plan for the placement of nitrogen generators, a primary storage tank, and a bypass air tank to support efficient system integration and accessibility. Mapped and coordinated overhead piping throughout the facility, connecting the system to existing plant lines while maintaining safe and unobstructed walking space below. Collaborated with onsite contractors to coordinate multiple concurrent projects and ensure a smooth and efficient installation process.</p>
+          </div>
+          <div class="project-section">
+            <div class="project-section-label">Why It Was Done</div>
+            <p>The system was implemented to generate over $100,000 annually in cost savings by reducing nitrogen purchasing expenses and minimizing production downtime caused by material shortages. Detailed piping layouts were developed to ensure accurate pipe lengths, wall thicknesses, and fitting requirements were determined prior to installation, helping reduce installation time and improve project efficiency. Coordination with other contractors helped prevent project delays by ensuring work areas remained accessible, while shared use of large equipment such as scissor lifts helped reduce overall project costs across multiple teams.</p>
+          </div>
+          <div class="project-skills">
+            <span class="skill-tag">SolidWorks</span>
+            <span class="skill-tag">AutoCAD</span>
+            <span class="skill-tag">Piping Design</span>
+            <span class="skill-tag">Facility Layout</span>
+            <span class="skill-tag">Project Coordination</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: Vending Machine -->
+    <div class="project-card reveal" data-category="manufacturing programming">
+      <div class="project-card-header">
+        <div class="project-media-wrap" id="media-wrap-2">
+          <div class="project-cat-badge" style="background:var(--cyan);color:#000">Facility & Operations</div>
+          <div class="project-swiper" id="swiper-2">
+            <div class="project-slide"><img src="shop1.jpg" alt="Shop Floor Optimization"></div>
+            <div class="project-slide"><img src="shop2.jpg" alt="Shop Floor Optimization"></div>
+            <div class="project-slide"><img src="shop3.jpg" alt="Shop Floor Optimization"></div>
+            <div class="project-slide"><img src="shop4.jpg" alt="Shop Floor Optimization"></div>
+            <div class="project-slide"><img src="shop5.jpg" alt="Shop Floor Optimization"></div>
+          </div>
+          <button class="media-ctrl media-ctrl-l" onclick="slide(2,-1)">‹</button>
+          <button class="media-ctrl media-ctrl-r" onclick="slide(2,1)">›</button>
+          <button class="media-expand" onclick="openLB(2)">⛶</button>
+          <div class="media-dots" id="dots-2">
+            <div class="media-dot on" onclick="goSlide(2,0)"></div>
+            <div class="media-dot" onclick="goSlide(2,1)"></div>
+            <div class="media-dot" onclick="goSlide(2,2)"></div>
+            <div class="media-dot" onclick="goSlide(2,3)"></div>
+            <div class="media-dot" onclick="goSlide(2,4)"></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-num">Project — 02</div>
+          <div class="project-title-main">Shop Floor Optimization & Storage Redesign</div>
+          <div class="project-overview">Redesigned and reorganized a fabrication shop layout to improve workflow efficiency, increase storage capacity, and create space for future operational expansion.</div>
+          <div class="project-section">
+            <div class="project-section-label">The Task</div>
+            <p>Redesign the shop storage layout to create space for a new paint booth and elevator test towers while relocating hardware, mechanical, and hydraulic components to a newly designed second-level storage area. The redesign also focused on improving material organization and optimizing the movement of personnel and forklifts throughout the facility to support safer and more efficient operations.</p>
+          </div>
+          <div class="project-section">
+            <div class="project-section-label">What Was Done</div>
+            <p>Relocated large equipment to improve shop space utilization and support the updated facility layout. Designed and allocated dedicated walking paths and forklift travel lanes to improve workflow efficiency and workplace safety. Collaborated with shop personnel to identify key storage and accessibility requirements for mechanical, hydraulic, and hardware components. Planned, proposed, purchased, and constructed a second-level storage area, then reorganized and relocated components into dedicated storage zones to improve organization and accessibility.</p>
+          </div>
+          <div class="project-section">
+            <div class="project-section-label">Why It Was Done</div>
+            <p>The redesign was completed to create space for a new paint booth, which reduced drying time for painted elevator components and improved overall production efficiency. Consolidating large equipment to one side of the shop improved organization and reduced unnecessary forklift movement across the facility, helping create a safer and more efficient workflow. Dedicated space was also allocated for elevator test towers, allowing for in-office product demonstrations while also serving as a method of transporting materials between the two levels of the facility. Utilizing the second-level storage area increased capacity for smaller components while freeing floor space for future assembly stations.</p>
+          </div>
+          <div class="project-skills">
+            <span class="skill-tag">Facility Layout</span>
+            <span class="skill-tag">Process Improvement</span>
+            <span class="skill-tag">Storage Design</span>
+            <span class="skill-tag">Workflow Optimization</span>
+            <span class="skill-tag">Project Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 placeholder -->
+    <div class="project-card reveal" data-category="design">
+      <div class="project-card-header">
+        <div class="project-media-wrap" id="media-wrap-3">
+          <div class="project-cat-badge" style="background:#22c55e">Prototyping</div>
+          <div class="project-swiper" id="swiper-3">
+            <div class="project-slide"><video src="flappybird.mp4" muted loop playsinline></video><div class="video-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+            <div class="project-slide"><img src="flappybird1.jpg" alt="Physical Flappy Bird Game"></div>
+            <div class="project-slide"><img src="flappybird2.jpg" alt="Physical Flappy Bird Game"></div>
+            <div class="project-slide"><img src="flappybird3.jpg" alt="Physical Flappy Bird Game"></div>
+          </div>
+          <button class="media-ctrl media-ctrl-l" onclick="slide(3,-1)">‹</button>
+          <button class="media-ctrl media-ctrl-r" onclick="slide(3,1)">›</button>
+          <button class="media-expand" onclick="openLB(3)">⛶</button>
+          <div class="media-dots" id="dots-3">
+            <div class="media-dot on" onclick="goSlide(3,0)"></div>
+            <div class="media-dot" onclick="goSlide(3,1)"></div>
+            <div class="media-dot" onclick="goSlide(3,2)"></div>
+            <div class="media-dot" onclick="goSlide(3,3)"></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-num">Project — 03</div>
+          <div class="project-title-main">Physical Flappy Bird Game</div>
+          <div class="project-overview">Designed and built a physical recreation of the popular Flappy Bird game using custom mechanical systems, electronics, and rapid prototyping techniques.</div>
+          <div class="project-section">
+            <div class="project-section-label">The Task</div>
+            <p>Develop a toy concept for Spin Master by ideating, designing, and building a fully functional prototype for presentation at a design symposium. The project required the use of manufacturing processes such as 3D printing, machining, and fabrication techniques to transform the concept into a working physical product.</p>
+          </div>
+          <div class="project-section">
+            <div class="project-section-label">What Was Done</div>
+            <p>Designed and 3D printed custom conveyor belt components and fabricated wooden obstacles to recreate gameplay elements for the prototype. Integrated motors through a simple electrical circuit featuring a potentiometer for adjustable motor speed control and a power button that stopped the system to indicate a game-over condition. Developed a vertical motion mechanism to simulate the game's "flying" feature while ensuring the system remained intuitive and user-friendly for children.</p>
+          </div>
+          <div class="project-section">
+            <div class="project-section-label">Why It Was Done</div>
+            <p>The project was developed to apply mechanical design, prototyping, and manufacturing principles to the creation of a fully functional interactive system. Custom conveyor mechanisms, adjustable motor-driven movement, and a vertical actuation system were designed to replicate gameplay motion while maintaining reliable mechanical performance and ease of operation. The prototype also provided experience in integrating mechanical components, electrical systems, and rapid manufacturing processes such as 3D printing and fabrication into a cohesive working product.</p>
+          </div>
+          <div class="project-skills">
+            <span class="skill-tag">SolidWorks</span>
+            <span class="skill-tag">3D Printing</span>
+            <span class="skill-tag">Rapid Prototyping</span>
+            <span class="skill-tag">Mechanical Design</span>
+            <span class="skill-tag">Circuit Integration</span>
+            <span class="skill-tag">Fabrication</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 placeholder -->
+    <div class="project-card reveal" data-category="design manufacturing">
+      <div class="project-card-header">
+        <div class="project-media-wrap" id="media-wrap-4">
+          <div class="project-cat-badge" style="background:#f59e0b">Automation</div>
+          <div class="project-swiper" id="swiper-4">
+            <div class="project-slide"><video src="vending.mp4" muted loop playsinline></video><div class="video-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+            <div class="project-slide"><img src="vending1.jpg" alt="Guaranteed Dispensing Vending Machine"></div>
+            <div class="project-slide"><img src="vending2.jpg" alt="Guaranteed Dispensing Vending Machine"></div>
+          </div>
+          <button class="media-ctrl media-ctrl-l" onclick="slide(4,-1)">‹</button>
+          <button class="media-ctrl media-ctrl-r" onclick="slide(4,1)">›</button>
+          <button class="media-expand" onclick="openLB(4)">⛶</button>
+          <div class="media-dots" id="dots-4">
+            <div class="media-dot on" onclick="goSlide(4,0)"></div>
+            <div class="media-dot" onclick="goSlide(4,1)"></div>
+            <div class="media-dot" onclick="goSlide(4,2)"></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-num">Project — 04</div>
+          <div class="project-title-main">Guaranteed Dispensing Vending Machine</div>
+          <div class="project-overview">Designed and built a vending machine prototype that eliminates product misfires through automated dispensing verification and sensor-based feedback.</div>
+          <div class="project-section">
+            <div class="project-section-label">The Task</div>
+            <p>Develop a product using LEGO Mindstorms EV3 components to solve a real-world problem and present the final prototype at a design symposium. The project required the integration of mechanical design, manufacturing techniques such as 3D printing and laser cutting, and programming in RobotC/C++ to control multiple robotic functions and system movements.</p>
+          </div>
+          <div class="project-section">
+            <div class="project-section-label">What Was Done</div>
+            <p>Designed and laser cut structural panels for the vending machine framework to support system stability and component integration. Implemented a colour sensor system to detect coloured coins corresponding to different candy selections and dispensing quantities. Integrated multiple motors connected to auger mechanisms to dispense products based on user input, and incorporated an ultrasonic sensor to verify successful dispensing within a specified time frame to improve system reliability and eliminate product misfires.</p>
+          </div>
+          <div class="project-section">
+            <div class="project-section-label">Why It Was Done</div>
+            <p>The project was developed to address common vending machine dispensing failures that can result in lost money and poor user experience. The system was specifically intended for classroom environments, where teachers could use coloured coins as a simplified reward-based currency system tied to student achievements. The ultrasonic sensor system was implemented to verify successful product dispensing, automatically reactivating the auger mechanism if no product was detected within a specified time period. After three unsuccessful attempts, the system prompted the user to select an alternate product to ensure the user did not lose their payment due to a dispensing jam or mechanical failure.</p>
+          </div>
+          <div class="project-skills">
+            <span class="skill-tag">RobotC / C++</span>
+            <span class="skill-tag">AutoCAD</span>
+            <span class="skill-tag">Laser Cutting</span>
+            <span class="skill-tag">3D Printing</span>
+            <span class="skill-tag">Sensor Integration</span>
+            <span class="skill-tag">Mechanical Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div style="padding:0 5vw 4rem;text-align:center">
+    <div style="display:inline-block;background:var(--bg1);border:1px dashed var(--border);border-radius:var(--r-lg);padding:2rem 3rem;max-width:500px">
+      <div style="font-size:2rem;margin-bottom:.75rem;opacity:.3">+</div>
+      <div style="font-family:var(--font-cd);font-size:.8rem;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;line-height:1.7">Future projects can be added by duplicating a project card in the HTML</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESUME ===== -->
+<div class="page" id="page-resume">
+  <div class="resume-wrap">
+    <div class="resume-header">
+      <div>
+        <div class="s-eyebrow">Credentials</div>
+        <h2 class="s-title" style="font-size:2rem">Resume</h2>
+      </div>
+      <a href="Keiran_Konerira_Resume.pdf" download class="btn btn-primary">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download PDF
+      </a>
+    </div>
+    <div class="resume-viewer">
+      <object data="Keiran_Konerira_Resume.pdf#view=FitH" type="application/pdf" width="100%" height="100%">
+        <iframe src="Keiran_Konerira_Resume.pdf#view=FitH" width="100%" height="100%" style="border:none"></iframe>
+        <div class="resume-placeholder">
+          <div class="icon">📄</div>
+          <p>Your browser can't display the PDF inline.</p>
+          <a href="Keiran_Konerira_Resume.pdf" download class="btn btn-outline" style="margin-top:1rem">Download Resume</a>
+        </div>
+      </object>
+    </div>
+    <div class="resume-summary">
+      <div class="resume-card reveal">
+        <div class="resume-card-title">Education</div>
+        <ul>
+          <li>BASc Mechanical Engineering — University of Waterloo</li>
+          <li>Relevant: Mechanical Design, Material Selection, FEA</li>
+        </ul>
+      </div>
+      <div class="resume-card reveal reveal-delay-1">
+        <div class="resume-card-title">Experience</div>
+        <ul>
+          <li>Engineering Coordinator — Express Elevators and Lifts</li>
+          <li>Trainee Technical Services — Sigma Compressor Inc</li>
+          <li>Dynamics Sub-Team Member — Waterloo Baja SAE</li>
+        </ul>
+      </div>
+      <div class="resume-card reveal reveal-delay-2">
+        <div class="resume-card-title">Technical Skills</div>
+        <ul>
+          <li>CAD: SolidWorks, AutoCAD</li>
+          <li>Manufacturing: 3D Printing, Laser Cutting, Metalworking</li>
+          <li>Engineering: FEA, Root Cause Analysis, Technical Drawings</li>
+          <li>Programming: MATLAB, C++, RobotC</li>
+        </ul>
+      </div>
+      <div class="resume-card reveal reveal-delay-3">
+        <div class="resume-card-title">Leadership</div>
+        <ul>
+          <li>Engineering Society Athletics Commissioner</li>
+          <li>AA Hockey Team Captain — 12 Years</li>
+          <li>Rugby Offensive Captain — 3 Years</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer">
+  <div class="footer-logo">Keiran Konerira</div>
+  <div class="footer-copy">© 2025 · Mechanical Engineering Portfolio · University of Waterloo</div>
+  <div class="footer-links">
+    <a href="#" onclick="showPage('home');return false">Home</a>
+    <a href="#" onclick="showPage('projects');return false">Projects</a>
+    <a href="mailto:kkonerir@uwaterloo.ca">Email</a>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <button class="lb-nav lb-prev" onclick="lbNav(-1)">‹</button>
+  <div id="lb-media-wrap"></div>
+  <button class="lb-nav lb-next" onclick="lbNav(1)">›</button>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+
+<script>
+/* CURSOR */
+const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+document.addEventListener('mousemove',e=>{
+  dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},85);
+});
+
+/* NAV SCROLL */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>20);
+});
+
+/* MENU */
+let menuOpen=false;
+function toggleMenu(){
+  menuOpen=!menuOpen;
+  document.getElementById('nav-links').classList.toggle('open',menuOpen);
+}
+
+/* PAGE ROUTING */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+  window.scrollTo(0,0);
+  menuOpen=false;
+  document.getElementById('nav-links').classList.remove('open');
+  triggerReveal();
+}
+
+/* REVEAL */
+function triggerReveal(){
+  setTimeout(()=>{
+    const els=document.querySelectorAll('.page.active .reveal');
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+    },{threshold:0.08});
+    els.forEach(el=>{
+      obs.observe(el);
+      const r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight*0.95)el.classList.add('in');
+    });
+  },50);
+}
+window.addEventListener('scroll',triggerReveal);
+document.addEventListener('DOMContentLoaded',triggerReveal);
+
+/* HERO CANVAS */
+(function(){
+  const canvas=document.getElementById('hero-canvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let W,H;
+  const nodes=[];
+  const N=55;
+  function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+  class Node{
+    constructor(){this.reset();}
+    reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;this.r=Math.random()*2+1;}
+    update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W)this.vx*=-1;if(this.y<0||this.y>H)this.vy*=-1;}
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle='rgba(56,120,230,0.4)';ctx.fill();}
+  }
+  for(let i=0;i<N;i++)nodes.push(new Node());
+  function drawGrid(){
+    ctx.strokeStyle='rgba(56,120,230,0.04)';ctx.lineWidth=1;
+    const s=60;
+    for(let x=0;x<W;x+=s){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);drawGrid();
+    nodes.forEach(n=>n.update());
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<140){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle=`rgba(56,120,230,${0.18*(1-d/140)})`;ctx.lineWidth=.8;ctx.stroke();}
+      }
+    }
+    nodes.forEach(n=>n.draw());
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);resize();draw();
+})();
+
+/* SWIPERS */
+const swiperIdx={1:0,2:0,3:0,4:0};
+function getCount(id){return document.getElementById('swiper-'+id).children.length;}
+
+function updateSwiper(id){
+  const slides=Array.from(document.getElementById('swiper-'+id).children);
+  slides.forEach((slide,i)=>{
+    const isActive = i===swiperIdx[id];
+    slide.classList.toggle('active', isActive);
+    const vid=slide.querySelector('video');
+    if(vid){
+      if(isActive){
+        vid.play().catch(()=>{});
+        slide.classList.add('playing');
+      } else {
+        vid.pause();
+        slide.classList.remove('playing');
+      }
+    }
+  });
+  document.querySelectorAll('#dots-'+id+' .media-dot').forEach((d,i)=>d.classList.toggle('on',i===swiperIdx[id]));
+}
+
+function initSwipers(){
+  [1,2,3,4].forEach(id=>{
+    const slides=Array.from(document.getElementById('swiper-'+id).children);
+    slides.forEach((slide,i)=>slide.classList.toggle('active',i===0));
+  });
+}
+
+function slide(id,dir){const c=getCount(id);swiperIdx[id]=(swiperIdx[id]+dir+c)%c;updateSwiper(id);}
+function goSlide(id,idx){swiperIdx[id]=idx;updateSwiper(id);}
+
+document.querySelectorAll('.project-media-wrap').forEach((wrap,i)=>{
+  let sx=0;const id=i+1;
+  wrap.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  wrap.addEventListener('touchend',e=>{const diff=sx-e.changedTouches[0].clientX;if(Math.abs(diff)>40)slide(id,diff>0?1:-1);});
+});
+
+// Hide play button once video starts playing
+document.querySelectorAll('.project-slide video').forEach(vid=>{
+  vid.addEventListener('playing',()=>vid.closest('.project-slide').classList.add('playing'));
+  vid.addEventListener('pause',()=>vid.closest('.project-slide').classList.remove('playing'));
+});
+
+initSwipers();
+
+/* LIGHTBOX */
+let lbPid=null,lbIdx=0;
+function openLB(pid){lbPid=pid;lbIdx=swiperIdx[pid];renderLB();document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';}
+function closeLB(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';const v=document.querySelector('#lb-media-wrap video');if(v)v.pause();}
+function renderLB(){
+  const slides=document.getElementById('swiper-'+lbPid).querySelectorAll('.project-slide');
+  const s=slides[lbIdx],wrap=document.getElementById('lb-media-wrap');
+  const img=s.querySelector('img'),vid=s.querySelector('video');
+  if(img)wrap.innerHTML=`<img class="lb-media" src="${img.src}" alt="">`;
+  else if(vid)wrap.innerHTML=`<video class="lb-media" src="${vid.src}" controls autoplay></video>`;
+  else wrap.innerHTML=`<div style="color:var(--text3);text-align:center;font-family:var(--font-cd);font-size:.8rem;letter-spacing:.12em"><div style="font-size:3rem;margin-bottom:1rem;opacity:.3">📷</div>ADD YOUR MEDIA<br><span style="font-size:.7rem;opacity:.6">Replace placeholders with img or video tags</span></div>`;
+  document.getElementById('lb-counter').textContent=`${lbIdx+1} / ${slides.length}`;
+}
+function lbNav(dir){const c=getCount(lbPid);lbIdx=(lbIdx+dir+c)%c;renderLB();}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLB();});
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('open'))return;
+  if(e.key==='Escape')closeLB();
+  if(e.key==='ArrowRight')lbNav(1);
+  if(e.key==='ArrowLeft')lbNav(-1);
+});
+
+/* FILTER */
+function filterProjects(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card=>{
+    card.style.display=(cat==='all'||card.dataset.category.includes(cat))?'':'none';
+  });
+}
+
+triggerReveal();
+initSwipers();
+</script>
+</body>
+</html>
